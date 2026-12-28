@@ -1,4 +1,6 @@
-from dotenv import load_dotenv  
+from dotenv import load_dotenv
+from langchain.chat_models import ChatOpenAI
+from langchain_core.prompts import PromptTemplate  
 import os
 load_dotenv()  # Load environment variables from .env file
 
