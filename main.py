@@ -1,6 +1,8 @@
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
+from langchain_ollama import ChatOllama
+
 import os
 load_dotenv()
 
@@ -24,11 +26,14 @@ In 2002, Musk became an American citizen and founded SpaceX, a space technology 
         input_variables=["information"],template=summary_template
     )
     
-    llm = ChatOpenAI(
-        model_name="deepseek-flash",
-        openai_api_key=os.getenv("DEEPSEEK_API_KEY"),
-        openai_api_base="https://api.deepseek.com",
-    )
+    # llm = ChatOpenAI(
+    #     model_name="deepseek-flash",
+    #     openai_api_key=os.getenv("DEEPSEEK_API_KEY"),
+    #     openai_api_base="https://api.deepseek.com",
+    # )
+    
+    llm = ChatOllama(temperature=0, model="gemma3:270m")
+    
     chain = summary_prompt | llm
     response = chain.invoke({"information": information})
     print(response.content)
